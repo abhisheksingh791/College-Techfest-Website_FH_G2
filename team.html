@@ -1,0 +1,334 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Meet the College TechFest organising committee and development team.">
+
+    <title>Our Team | College TechFest</title>
+
+    <!-- Reuse the existing stylesheet -->
+    <link rel="stylesheet" href="assets/style.css">
+
+    <style>
+        .team-hero {
+            padding: 75px 0 45px;
+        }
+
+        .team-hero h1 {
+            font-size: clamp(42px, 6vw, 68px);
+            letter-spacing: -0.07em;
+            line-height: 1.05;
+            margin: 18px 0;
+        }
+
+        .team-hero h1 span {
+            color: var(--lime);
+        }
+
+        .team-hero p {
+            max-width: 650px;
+            color: var(--muted);
+        }
+
+        .team-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+        }
+
+        .team-card {
+            text-align: center;
+            transition: 0.25s;
+        }
+
+        .team-card:hover {
+            transform: translateY(-5px);
+            border-color: rgba(201, 243, 106, 0.5);
+        }
+
+        .profile-placeholder {
+            width: 105px;
+            height: 105px;
+            margin: 0 auto 22px;
+            border-radius: 50%;
+            display: grid;
+            place-items: center;
+            background: linear-gradient(135deg, var(--lime), var(--cyan));
+            color: #101820;
+            font-size: 32px;
+            font-weight: 900;
+            border: 5px solid var(--panel2);
+            box-shadow: 0 0 0 1px var(--line);
+        }
+
+        .team-card h3 {
+            margin-bottom: 8px;
+        }
+
+        .team-role {
+            display: inline-block;
+            color: var(--lime);
+            font-size: 12px;
+            font-weight: 800;
+            margin-bottom: 12px;
+        }
+
+        .team-card p {
+            font-size: 14px;
+            color: var(--muted);
+        }
+
+        .team-note {
+            margin-top: 30px;
+            padding: 22px;
+            text-align: center;
+            border: 1px solid var(--line);
+            border-radius: 18px;
+            color: var(--muted);
+            background: var(--panel);
+        }
+
+        @media (max-width: 850px) {
+            .team-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 600px) {
+            .team-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <a class="skip" href="#main">Skip to content</a>
+
+    <!-- Navigation -->
+    <header class="topbar">
+        <div class="wrap nav">
+
+            <a class="brand" href="index.html" aria-label="TechFest home">
+                <span class="brand-mark">T.</span>
+                <span>
+                    TECHFEST
+                    <small>College innovation festival</small>
+                </span>
+            </a>
+
+            <nav class="links" id="site-nav" aria-label="Main">
+                <a href="index.html#about">About</a>
+                <a href="index.html#events">Events</a>
+                <a href="index.html#schedule">Schedule</a>
+                <a href="team.html" class="active">Team</a>
+                <a href="index.html#gallery">Gallery</a>
+                <a href="index.html#contact">Contact</a>
+            </nav>
+
+            <div class="nav-actions">
+                <a class="btn btn-primary" href="index.html#register">
+                    Join the fest ↗
+                </a>
+
+                <button class="menu-btn"
+                    aria-label="Open menu"
+                    aria-expanded="false"
+                    aria-controls="site-nav">
+                    ☰
+                </button>
+            </div>
+
+        </div>
+    </header>
+
+    <!-- Main Team Page -->
+    <main id="main">
+
+        <section class="team-hero">
+            <div class="wrap">
+
+                <span class="eyebrow">
+                    The people behind the ideas
+                </span>
+
+                <h1>
+                    Meet the <span>Team.</span>
+                </h1>
+
+                <p class="lead">
+                    Every great festival starts with a team of curious minds.
+                    Meet the people working together to make College TechFest
+                    an exciting experience filled with technology,
+                    creativity and collaboration.
+                </p>
+
+            </div>
+        </section>
+
+        <!-- Committee Members -->
+        <section class="section">
+            <div class="wrap">
+
+                <div class="section-head">
+                    <div>
+                        <span class="eyebrow">Our organising committee</span>
+                        <h2>Different skills.<br>One big vision.</h2>
+                    </div>
+
+                    <p>
+                        Meet the team coordinating, designing and developing
+                        the College TechFest experience.
+                    </p>
+                </div>
+
+                <div class="team-grid">
+
+                    <!-- Member 1 -->
+                    <article class="card team-card">
+                        <div class="profile-placeholder"
+                            role="img"
+                            aria-label="Profile placeholder with initials PC">
+                            PC
+                        </div>
+
+                        <h3>Project Coordinator</h3>
+
+                        <span class="team-role">Planning & Coordination</span>
+
+                        <p>
+                            Coordinates team activities, manages deadlines
+                            and ensures smooth project execution.
+                        </p>
+                    </article>
+
+                    <!-- Member 2 -->
+                    <article class="card team-card">
+                        <div class="profile-placeholder"
+                            role="img"
+                            aria-label="Profile placeholder with initials UI">
+                            UI
+                        </div>
+
+                        <h3>UI/UX Designer</h3>
+
+                        <span class="team-role">Design & Creativity</span>
+
+                        <p>
+                            Creates the visual layout, colour palette
+                            and user-friendly website experience.
+                        </p>
+                    </article>
+
+                    <!-- Member 3 -->
+                    <article class="card team-card">
+                        <div class="profile-placeholder"
+                            role="img"
+                            aria-label="Profile placeholder with initials FE">
+                            FE
+                        </div>
+
+                        <h3>Frontend Developer</h3>
+
+                        <span class="team-role">Web Development</span>
+
+                        <p>
+                            Builds website pages using HTML, CSS
+                            and JavaScript to create an engaging interface.
+                        </p>
+                    </article>
+
+                    <!-- Member 4 -->
+                    <article class="card team-card">
+                        <div class="profile-placeholder"
+                            role="img"
+                            aria-label="Profile placeholder with initials DB">
+                            DB
+                        </div>
+
+                        <h3>Backend Developer</h3>
+
+                        <span class="team-role">Backend & Database</span>
+
+                        <p>
+                            Handles server-side logic, database design
+                            and registration data management.
+                        </p>
+                    </article>
+
+                    <!-- Member 5 -->
+                    <article class="card team-card">
+                        <div class="profile-placeholder"
+                            role="img"
+                            aria-label="Profile placeholder with initials QA">
+                            QA
+                        </div>
+
+                        <h3>Testing & Documentation</h3>
+
+                        <span class="team-role">Quality Assurance</span>
+
+                        <p>
+                            Tests website functionality, identifies bugs
+                            and maintains project documentation.
+                        </p>
+                    </article>
+
+                    <!-- Member 6 -->
+                    <article class="card team-card">
+                        <div class="profile-placeholder"
+                            role="img"
+                            aria-label="Profile placeholder with initials PR">
+                            PR
+                        </div>
+
+                        <h3>Event & Outreach Lead</h3>
+
+                        <span class="team-role">Communication & Events</span>
+
+                        <p>
+                            Supports event planning, team communication
+                            and participant engagement.
+                        </p>
+                    </article>
+
+                </div>
+
+                <div class="team-note">
+                    <strong>One team. Countless possibilities.</strong>
+                    <p>
+                        Together, we turn ideas into experiences
+                        and make technology come alive.
+                    </p>
+                </div>
+
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="wrap footer-inner">
+
+            <span>
+                © 2026 College TechFest · Built by students, for students.
+            </span>
+
+            <span>
+                <a href="index.html">Home</a> ·
+                <a href="index.html#events">Events</a> ·
+                <a href="index.html#contact">Contact</a>
+            </span>
+
+        </div>
+    </footer>
+
+    <!-- Reuse existing JavaScript -->
+    <script src="assets/main.js"></script>
+
+</body>
+</html>

@@ -11,6 +11,23 @@
             margin: 0 auto;
             padding: 2rem 1rem;
         }
+        .gallery-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 1rem;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 1.5rem 1rem 0;
+        }
+        .gallery-header h1 {
+            margin: 0;
+        }
+        .gallery-share {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
         .gallery-filters {
             text-align: center;
             margin-bottom: 2rem;
@@ -54,6 +71,10 @@
             text-align: center;
         }
         @media (max-width: 600px) {
+            .gallery-header {
+                align-items: flex-start;
+                flex-direction: column;
+            }
             .gallery-item img {
                 height: 120px;
             }
@@ -61,8 +82,12 @@
     </style>
 </head>
 <body>
-    <header>
-        <h1 style="text-align:center; margin-top:1.5rem;">Techfest Photo Gallery</h1>
+    <header class="gallery-header">
+        <h1>Techfest Photo Gallery</h1>
+        <div class="gallery-share">
+            <button class="btn btn-ghost share-button" type="button" data-share-button aria-describedby="gallery-share-status">Share TechFest</button>
+            <span class="share-status" id="gallery-share-status" aria-live="polite"></span>
+        </div>
     </header>
     <main class="gallery-container">
         <div class="gallery-filters">
@@ -76,6 +101,17 @@
             <!-- Gallery items will be injected here by JS -->
         </div>
     </main>
+    <footer class="footer">
+        <div class="wrap footer-inner">
+            <span>© 2026 College TechFest · Built by students, for students.</span>
+            <div class="social-links" aria-label="Social media">
+                <!-- Replace these placeholder social URLs with official accounts before launch. -->
+                <a href="https://www.instagram.com/REPLACE_WITH_OFFICIAL_ACCOUNT/" target="_blank" rel="noopener noreferrer">Instagram</a>
+                <a href="https://www.linkedin.com/company/REPLACE_WITH_OFFICIAL_PAGE/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+                <a href="https://www.youtube.com/@REPLACE_WITH_OFFICIAL_CHANNEL" target="_blank" rel="noopener noreferrer">YouTube</a>
+            </div>
+        </div>
+    </footer>
     <script src="assets/main.js"></script>
     <script>
         // Placeholder gallery data

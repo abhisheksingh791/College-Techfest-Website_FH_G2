@@ -22,8 +22,11 @@ document.addEventListener('DOMContentLoaded',()=>{
   const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){spy.forEach(a=>a.classList.remove('active'));map.get(e.target.id)?.classList.add('active')}}),{rootMargin:'-45% 0px -50% 0px'});
   map.forEach((a,id)=>{const el=document.getElementById(id);if(el)io.observe(el)})}
  // back to top
- const bt=document.createElement('button');bt.className='backtop';bt.setAttribute('aria-label','Back to top');bt.textContent='↑';bt.onclick=()=>scrollTo({top:0,behavior:'smooth'});document.body.appendChild(bt);
- addEventListener('scroll',()=>bt.classList.toggle('show',scrollY>700),{passive:true});
+ const bt=document.createElement('button');bt.className='backtop';bt.type='button';bt.setAttribute('aria-label','Back to top');bt.setAttribute('aria-hidden','true');bt.tabIndex=-1;bt.textContent='↑';
+ bt.addEventListener('click',()=>scrollTo({top:0,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'}));
+ document.body.appendChild(bt);
+ const updateBackTop=()=>{const visible=scrollY>500;bt.classList.toggle('show',visible);bt.setAttribute('aria-hidden',String(!visible));bt.tabIndex=visible?0:-1};
+ addEventListener('scroll',updateBackTop,{passive:true});updateBackTop();
  // close menu with Escape
  addEventListener('keydown',e=>{if(e.key==='Escape'&&links?.classList.contains('open')){links.classList.remove('open');menu?.focus()}});
 });

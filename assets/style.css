@@ -105,3 +105,12 @@ code{font-family:ui-monospace,SFMono-Regular,Consolas,monospace}
  .floating-note{left:14px;right:14px;bottom:14px}
 }
 .event-card .pill{align-self:flex-start}
+
+/* Consistent control typography, sizing and keyboard interaction */
+button, input, select, textarea { font: inherit; }
+button { line-height: 1.2; }
+.menu-btn, .filter { min-height: 44px; }
+.copy { min-height: 36px; }
+.btn, .menu-btn, .filter, .copy, .backtop { -webkit-tap-highlight-color: transparent; }
+.menu-btn:hover, .copy:hover { border-color: var(--lime); }
+button:disabled, .btn[aria-disabled="true"] { opacity: .55; cursor: not-allowed; transform: none; }

@@ -1,0 +1,485 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="Day-wise event timetable for College TechFest 2026 — times, events, venues, and coordinators.">
+  <title>Schedule | College TechFest 2026</title>
+  <link rel="stylesheet" href="assets/style.css">
+  <style>
+    .day-section {
+      padding: 40px 0 24px;
+    }
+    .day-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 16px;
+      flex-wrap: wrap;
+      margin-bottom: 18px;
+    }
+    .day-head h2 {
+      font-size: clamp(26px, 3.2vw, 36px);
+      line-height: 1.1;
+      letter-spacing: -.045em;
+      margin: 8px 0 0;
+    }
+    .day-date {
+      border: 1px solid var(--line);
+      background: var(--panel);
+      color: var(--cyan);
+      border-radius: 999px;
+      padding: 7px 14px;
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+    }
+    .timetable-wrap {
+      background: linear-gradient(145deg, rgba(20, 34, 56, .94), rgba(13, 23, 39, .94));
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      overflow: hidden;
+      box-shadow: 0 12px 36px rgba(0, 0, 0, .14);
+    }
+    .timetable {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+    }
+    .timetable thead th {
+      padding: 15px 20px;
+      font-size: 11px;
+      font-weight: 850;
+      letter-spacing: .14em;
+      text-transform: uppercase;
+      color: var(--muted);
+      background: rgba(8, 13, 24, .55);
+      border-bottom: 1px solid var(--line);
+    }
+    .timetable tbody tr {
+      border-bottom: 1px solid var(--line);
+      transition: background .2s;
+    }
+    .timetable tbody tr:last-child {
+      border-bottom: 0;
+    }
+    .timetable tbody tr:hover {
+      background: rgba(255, 255, 255, .03);
+    }
+    .timetable td {
+      padding: 18px 20px;
+      vertical-align: top;
+      font-size: 14px;
+    }
+    .tt-time {
+      width: 185px;
+      color: var(--lime);
+      font-weight: 800;
+      white-space: nowrap;
+    }
+    .tt-event strong {
+      display: block;
+      font-size: 16px;
+      color: var(--ink);
+      margin-bottom: 4px;
+    }
+    .tt-event p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 13.5px;
+      line-height: 1.5;
+    }
+    .tt-track {
+      display: inline-block;
+      margin-top: 8px;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      padding: 3px 10px;
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+      color: var(--cyan);
+      background: rgba(113, 217, 232, .07);
+    }
+    .tt-venue {
+      width: 210px;
+      color: var(--ink);
+      font-weight: 600;
+    }
+    .tt-coordinator {
+      width: 215px;
+      color: var(--ink);
+    }
+    .tt-coordinator span {
+      display: block;
+      color: var(--muted);
+      font-size: 12px;
+      margin-top: 2px;
+    }
+    .schedule-cta {
+      margin-top: 36px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+    .schedule-cta h3 {
+      margin: 0 0 6px;
+      font-size: 22px;
+    }
+    .schedule-cta-actions {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .empty-schedule {
+      text-align: center;
+      color: var(--muted);
+      padding: 42px 20px;
+      border: 1px dashed var(--line);
+      border-radius: var(--radius);
+      margin: 24px 0;
+    }
+    .timetable tr[hidden],
+    .day-section[hidden],
+    .empty-schedule[hidden] {
+      display: none;
+    }
+    @media (max-width: 780px) {
+      .timetable thead {
+        display: none;
+      }
+      .timetable,
+      .timetable tbody,
+      .timetable tr,
+      .timetable td {
+        display: block;
+        width: 100%;
+      }
+      .timetable tbody tr[hidden] {
+        display: none;
+      }
+      .timetable tbody tr {
+        padding: 16px;
+      }
+      .timetable td {
+        padding: 6px 0;
+        width: auto;
+        white-space: normal;
+      }
+      .timetable td::before {
+        content: attr(data-label);
+        display: block;
+        font-size: 10px;
+        font-weight: 850;
+        letter-spacing: .12em;
+        text-transform: uppercase;
+        color: var(--muted);
+        margin-bottom: 3px;
+      }
+      .tt-time::before {
+        color: var(--muted);
+      }
+    }
+    @media (max-width: 600px) {
+      .toolbar.schedule-toolbar {
+        flex-wrap: wrap;
+        overflow-x: visible;
+      }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="topbar">
+    <div class="wrap nav">
+      <a class="brand" href="index.html#home" aria-label="TechFest home">
+        <span class="brand-mark">T.</span>
+        <span>TECHFEST <small>College innovation festival</small></span>
+      </a>
+      <nav class="links" id="site-nav" aria-label="Main">
+        <a href="index.html#about">About</a>
+        <a href="index.html#events">Events</a>
+        <a href="schedule.html" class="active" aria-current="page">Schedule</a>
+        <a href="index.html#gallery">Gallery</a>
+        <a href="index.html#contact">Contact</a>
+      </nav>
+      <div class="nav-actions">
+        <a class="btn btn-primary" href="index.html#register">Join the fest ↗</a>
+        <button class="menu-btn" aria-label="Open menu" aria-expanded="false" aria-controls="site-nav">☰</button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="page-hero">
+      <div class="wrap">
+        <span class="eyebrow">Event timetable · 2026</span>
+        <h1>Two days.<br>Every <span class="hl">session</span> mapped.</h1>
+        <p class="lead">Plan your College TechFest experience across both days. Check timings, competition venues, and event coordinators in one place.</p>
+        <div class="meta-row">
+          <div><strong>15–16 December</strong>Two-day schedule</div>
+          <div><strong>12 Sessions</strong>Workshops, contests &amp; finals</div>
+          <div><strong>6 Campus Venues</strong>Auditorium, labs &amp; arena</div>
+          <div><strong>Direct Support</strong>Named event coordinators</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" style="padding-top: 12px;">
+      <div class="wrap">
+        <div class="toolbar schedule-toolbar" role="region" aria-label="Schedule filters">
+          <input id="schedule-search" class="search" type="search" placeholder="Search event, venue, or coordinator..." aria-label="Search schedule">
+          <button type="button" class="filter active" data-day="all">All Days</button>
+          <button type="button" class="filter" data-day="day-1">Day 01 · 15 Dec</button>
+          <button type="button" class="filter" data-day="day-2">Day 02 · 16 Dec</button>
+        </div>
+
+        <section class="day-section" data-day-section="day-1" aria-labelledby="day1-heading">
+          <div class="day-head">
+            <div>
+              <span class="eyebrow">Day 01</span>
+              <h2 id="day1-heading">Kick-off, Build &amp; Pitch</h2>
+            </div>
+            <span class="day-date">Tuesday · 15 December 2026</span>
+          </div>
+
+          <div class="timetable-wrap">
+            <table class="timetable">
+              <thead>
+                <tr>
+                  <th scope="col">Time</th>
+                  <th scope="col">Event</th>
+                  <th scope="col">Venue</th>
+                  <th scope="col">Coordinator</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td class="tt-time" data-label="Time">09:00 AM – 10:00 AM</td>
+                  <td class="tt-event" data-label="Event">
+                    <strong>Opening Ceremony &amp; Theme Reveal</strong>
+                    <p>Inaugural address, festival briefing, and team badge check-in.</p>
+                    <span class="tt-track">General</span>
+                  </td>
+                  <td class="tt-venue" data-label="Venue">Main Auditorium</td>
+                  <td class="tt-coordinator" data-label="Coordinator">Aarav Sharma<span>Overall Fest Lead</span></td>
+                </tr>
+                <tr>
+                  <td class="tt-time" data-label="Time">10:30 AM – 01:30 PM</td>
+                  <td class="tt-event" data-label="Event">
+                    <strong>CodeSprint (Round 1: Prototype Build)</strong>
+                    <p>Rapid team software challenge turning real-world prompts into working builds.</p>
+                    <span class="tt-track">Programming</span>
+                  </td>
+                  <td class="tt-venue" data-label="Venue">CS Lab 1 &amp; Lab 2</td>
+                  <td class="tt-coordinator" data-label="Coordinator">Priya Nair<span>Software Track Coordinator</span></td>
+                </tr>
+                <tr>
+                  <td class="tt-time" data-label="Time">10:30 AM – 01:00 PM</td>
+                  <td class="tt-event" data-label="Event">
+                    <strong>Pixel Perfect</strong>
+                    <p>Design a clean, accessible digital interface around a surprise product brief.</p>
+                    <span class="tt-track">UI / UX Design</span>
+                  </td>
+                  <td class="tt-venue" data-label="Venue">Design Studio · Block B</td>
+                  <td class="tt-coordinator" data-label="Coordinator">Rohan Verma<span>Design Track Coordinator</span></td>
+                </tr>
+                <tr>
+                  <td class="tt-time" data-label="Time">01:00 PM – 02:00 PM</td>
+                  <td class="tt-event" data-label="Event">
+                    <strong>Lunch Break &amp; Mentor Desk</strong>
+                    <p>Refreshments and open drop-in guidance for participating teams.</p>
+                    <span class="tt-track">Break &amp; Mentoring</span>
+                  </td>
+                  <td class="tt-venue" data-label="Venue">Student Activity Centre</td>
+                  <td class="tt-coordinator" data-label="Coordinator">Neha Gupta<span>Hospitality &amp; Logistics</span></td>
+                </tr>
+                <tr>
+                  <td class="tt-time" data-label="Time">02:00 PM – 04:30 PM</td>
+                  <td class="tt-event" data-label="Event">
+                    <strong>InnovateX Pitches</strong>
+                    <p>Live startup and campus-impact pitches with prototype walk-throughs and jury Q&amp;A.</p>
+                    <span class="tt-track">Innovation</span>
+                  </td>
+                  <td class="tt-venue" data-label="Venue">Seminar Hall 1</td>
+                  <td class="tt-coordinator" data-label="Coordinator">Sneha Kulkarni<span>Pitch Track Coordinator</span></td>
+                </tr>
+                <tr>
+                  <td class="tt-time" data-label="Time">04:45 PM – 06:00 PM</td>
+                  <td class="tt-event" data-label="Event">
+                    <strong>TechTalk Live</strong>
+                    <p>Short, practical lightning talks on AI tooling, open source, and engineering craft.</p>
+                    <span class="tt-track">Communication</span>
+                  </td>
+                  <td class="tt-venue" data-label="Venue">Main Auditorium</td>
+                  <td class="tt-coordinator" data-label="Coordinator">Kabir Mehta<span>Stage &amp; Speakers Lead</span></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <section class="day-section" data-day-section="day-2" aria-labelledby="day2-heading">
+          <div class="day-head">
+            <div>
+              <span class="eyebrow">Day 02</span>
+              <h2 id="day2-heading">Challenges, Finals &amp; Awards</h2>
+            </div>
+            <span class="day-date">Wednesday · 16 December 2026</span>
+          </div>
+
+          <div class="timetable-wrap">
+            <table class="timetable">
+              <thead>
+                <tr>
+                  <th scope="col">Time</th>
+                  <th scope="col">Event</th>
+                  <th scope="col">Venue</th>
+                  <th scope="col">Coordinator</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td class="tt-time" data-label="Time">09:30 AM – 10:00 AM</td>
+                  <td class="tt-event" data-label="Event">
+                    <strong>Day 2 Check-in &amp; Hardware Inspection</strong>
+                    <p>Lab pass verification, CTF access setup, and bot weight/safety checks.</p>
+                    <span class="tt-track">General</span>
+                  </td>
+                  <td class="tt-venue" data-label="Venue">Central Atrium</td>
+                  <td class="tt-coordinator" data-label="Coordinator">Saransh Singh<span>Operations Coordinator</span></td>
+                </tr>
+                <tr>
+                  <td class="tt-time" data-label="Time">10:00 AM – 01:00 PM</td>
+                  <td class="tt-event" data-label="Event">
+                    <strong>Cyber Quest</strong>
+                    <p>Beginner-friendly Capture The Flag (CTF) puzzles covering web, crypto, and logic.</p>
+                    <span class="tt-track">Cybersecurity</span>
+                  </td>
+                  <td class="tt-venue" data-label="Venue">Network Security Lab</td>
+                  <td class="tt-coordinator" data-label="Coordinator">Ananya Iyer<span>Security Track Coordinator</span></td>
+                </tr>
+                <tr>
+                  <td class="tt-time" data-label="Time">10:00 AM – 01:30 PM</td>
+                  <td class="tt-event" data-label="Event">
+                    <strong>RoboRally</strong>
+                    <p>Line-following, obstacle navigation, and timed robotics arena demonstrations.</p>
+                    <span class="tt-track">Robotics</span>
+                  </td>
+                  <td class="tt-venue" data-label="Venue">Robotics Arena · Courtyard</td>
+                  <td class="tt-coordinator" data-label="Coordinator">Vikram Patel<span>Robotics Club Lead</span></td>
+                </tr>
+                <tr>
+                  <td class="tt-time" data-label="Time">11:00 AM – 01:30 PM</td>
+                  <td class="tt-event" data-label="Event">
+                    <strong>CodeSprint (Finals &amp; Jury Review)</strong>
+                    <p>Shortlisted teams present live working software and architecture decisions.</p>
+                    <span class="tt-track">Programming</span>
+                  </td>
+                  <td class="tt-venue" data-label="Venue">CS Lab 1</td>
+                  <td class="tt-coordinator" data-label="Coordinator">Priya Nair<span>Software Track Coordinator</span></td>
+                </tr>
+                <tr>
+                  <td class="tt-time" data-label="Time">01:30 PM – 02:30 PM</td>
+                  <td class="tt-event" data-label="Event">
+                    <strong>Lunch &amp; Finalist Expo Setup</strong>
+                    <p>Afternoon break and table setup for top teams ahead of the open showcase.</p>
+                    <span class="tt-track">Break &amp; Showcase</span>
+                  </td>
+                  <td class="tt-venue" data-label="Venue">Exhibition Hall</td>
+                  <td class="tt-coordinator" data-label="Coordinator">Neha Gupta<span>Hospitality &amp; Logistics</span></td>
+                </tr>
+                <tr>
+                  <td class="tt-time" data-label="Time">02:30 PM – 05:00 PM</td>
+                  <td class="tt-event" data-label="Event">
+                    <strong>Grand Showcase, Awards &amp; Closing</strong>
+                    <p>Winning project demos, certificate &amp; prize distribution, and closing note.</p>
+                    <span class="tt-track">Closing Ceremony</span>
+                  </td>
+                  <td class="tt-venue" data-label="Venue">Main Auditorium</td>
+                  <td class="tt-coordinator" data-label="Coordinator">Dr. Meera Joshi &amp; Aarav Sharma<span>Faculty Advisor &amp; Fest Lead</span></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <div id="schedule-empty" class="empty-schedule" hidden>
+          No schedule entries match your search or selected day.
+        </div>
+
+        <div class="card schedule-cta">
+          <div>
+            <h3>Ready to lock in your spot?</h3>
+            <p>Check for overlapping sessions before picking your primary event, then submit your registration on the homepage.</p>
+          </div>
+          <div class="schedule-cta-actions">
+            <a class="btn btn-primary" href="index.html#register">Register now ↗</a>
+            <a class="btn btn-ghost" href="index.html">← Back to home</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap footer-inner">
+      <span>© 2026 College TechFest · Built by students, for students.</span>
+      <span><a href="index.html">Home</a> · <a href="index.html#events">Events</a> · <a href="index.html#contact">Contact</a></span>
+    </div>
+  </footer>
+
+  <script src="assets/main.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const searchInput = document.querySelector('#schedule-search');
+      const dayButtons = [...document.querySelectorAll('[data-day]')];
+      const daySections = [...document.querySelectorAll('[data-day-section]')];
+      const emptyBox = document.querySelector('#schedule-empty');
+      let activeDay = 'all';
+
+      const applyFilters = () => {
+        const query = (searchInput?.value || '').trim().toLowerCase();
+        let visibleRowsTotal = 0;
+
+        daySections.forEach(section => {
+          const matchesDay = activeDay === 'all' || section.dataset.daySection === activeDay;
+          const rows = [...section.querySelectorAll('tbody tr')];
+          let visibleInSection = 0;
+
+          rows.forEach(row => {
+            const matchesQuery = !query || row.innerText.toLowerCase().includes(query);
+            const showRow = matchesDay && matchesQuery;
+            row.hidden = !showRow;
+            if (showRow) {
+              visibleInSection++;
+              visibleRowsTotal++;
+            }
+          });
+
+          section.hidden = visibleInSection === 0;
+        });
+
+        if (emptyBox) {
+          emptyBox.hidden = visibleRowsTotal > 0;
+        }
+      };
+
+      dayButtons.forEach(btn => {
+        btn.addEventListener('click', () => {
+          activeDay = btn.dataset.day;
+          dayButtons.forEach(b => b.classList.toggle('active', b === btn));
+          applyFilters();
+        });
+      });
+
+      searchInput?.addEventListener('input', applyFilters);
+    });
+  </script>
+</body>
+</html>

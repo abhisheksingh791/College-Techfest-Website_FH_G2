@@ -72,7 +72,14 @@ a.event-card:hover .arrow{transform:translate(3px,-3px)}
 .toolbar{position:sticky;top:76px;z-index:10;background:rgba(8,13,24,.92);backdrop-filter:blur(12px);padding:12px 0;margin:10px 0}
 .toolbar .search{flex:1 1 100%;max-width:none}
 .progress{height:10px}.progress-wrap strong{font-size:15px}
-.empty{grid-column:1/-1;text-align:center;color:var(--muted);padding:40px;border:1px dashed var(--line);border-radius:16px}
+.social-link{font-size:11px}
+.social-links{display:flex;flex-wrap:wrap;gap:14px}
+.social-links a:hover{color:var(--lime)}
+.share-button{white-space:nowrap}
+.share-status{max-width:180px;color:var(--muted);font-size:10px;line-height:1.3}
+@media(max-width:850px){.nav-actions .share-button{display:inline-flex}.nav-actions .share-status{position:absolute;top:calc(100% + 4px);right:20px;max-width:220px;text-align:right}}
+@media(max-width:600px){.gallery-share{flex-wrap:wrap}.share-status{max-width:230px}}
+
 /* github guide */
 .step h3{font-size:18px}.step p{font-size:15px}
 .step>div{min-width:0}

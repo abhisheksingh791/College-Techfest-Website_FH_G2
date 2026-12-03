@@ -83,10 +83,13 @@ reflect the actual college fest.
                                       enquiry form
 
   Navigation                          Responsive menu with links to the
-                                      main sections
+                                      main sections and social accounts
 
   Footer                              College details, useful links, and
                                       social links
+
+  Sharing                             Share the current page with the Web
+                                      Share API or copy its link
   -----------------------------------------------------------------------
 
 > These are planned features. Update this list as features are

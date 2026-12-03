@@ -1,0 +1,184 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>404 - Page Not Found | College TechFest</title>
+
+    <!-- Existing project CSS -->
+    <link rel="stylesheet" href="assets/style.css">
+
+    <style>
+        .error-section {
+            min-height: 80vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 50px 20px;
+        }
+
+        .error-content {
+            max-width: 650px;
+        }
+
+        .error-code {
+            font-size: clamp(110px, 22vw, 190px);
+            font-weight: 900;
+            line-height: 1;
+            color: var(--lime);
+        }
+
+        .error-label {
+            color: var(--cyan);
+            margin: 20px 0;
+            letter-spacing: 3px;
+            font-size: 13px;
+            font-weight: bold;
+        }
+
+        .error-content h1 {
+            font-size: clamp(28px, 5vw, 46px);
+            margin: 15px 0;
+        }
+
+        .error-content h1 span {
+            color: var(--lime);
+        }
+
+        .error-message {
+            color: var(--muted);
+            line-height: 1.8;
+            margin: 20px auto 30px;
+        }
+
+        .error-actions {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .error-links {
+            margin-top: 40px;
+            padding-top: 25px;
+            border-top: 1px solid var(--line);
+        }
+
+        .error-links p {
+            color: var(--muted);
+            margin-bottom: 15px;
+        }
+
+        .error-links a {
+            color: var(--lime);
+            margin: 8px;
+            text-decoration: none;
+        }
+
+        .error-links a:hover {
+            color: var(--cyan);
+        }
+
+        @media(max-width: 600px) {
+            .error-actions {
+                flex-direction: column;
+            }
+
+            .error-actions .btn {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Header -->
+    <header class="topbar">
+        <div class="wrap nav">
+
+            <a class="brand" href="index.html">
+                <span class="brand-mark">T.</span>
+                <span>
+                    TECHFEST
+                    <small>College innovation festival</small>
+                </span>
+            </a>
+
+            <nav class="links">
+                <a href="index.html#about">About</a>
+                <a href="index.html#events">Events</a>
+                <a href="index.html#schedule">Schedule</a>
+                <a href="index.html#contact">Contact</a>
+            </nav>
+
+        </div>
+    </header>
+
+    <!-- Main 404 Section -->
+    <main class="error-section">
+
+        <div class="error-content">
+
+            <div class="error-code">404</div>
+
+            <div class="error-label">
+                ERROR - PAGE NOT FOUND
+            </div>
+
+            <h1>
+                Lost in the <span>Tech Universe?</span>
+            </h1>
+
+            <p class="error-message">
+                Oops! The page you are looking for does not exist.
+                It may have been moved, deleted, or the URL
+                might be incorrect. Don't worry, your TechFest
+                journey continues!
+            </p>
+
+            <!-- Navigation Buttons -->
+            <div class="error-actions">
+
+                <a href="index.html" class="btn btn-primary">
+                    ← Back to Home
+                </a>
+
+                <a href="index.html#events" class="btn btn-ghost">
+                    Explore Events →
+                </a>
+
+            </div>
+
+            <!-- Quick Links -->
+            <div class="error-links">
+
+                <p>Explore other sections:</p>
+
+                <a href="index.html#about">About</a>
+                <a href="index.html#events">Events</a>
+                <a href="index.html#schedule">Schedule</a>
+                <a href="index.html#gallery">Gallery</a>
+                <a href="index.html#contact">Contact</a>
+
+            </div>
+
+        </div>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="wrap footer-inner">
+            <span>
+                © 2026 College TechFest. All Rights Reserved.
+            </span>
+            <a href="index.html">Home</a>
+        </div>
+    </footer>
+
+</body>
+</html>

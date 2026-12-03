@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Photo Gallery | Techfest</title>
+    <link rel="stylesheet" href="assets/style.css">
+    <style>
+        .gallery-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem 1rem;
+        }
+        .gallery-filters {
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+        .gallery-filters button {
+            margin: 0 0.5rem;
+            padding: 0.5rem 1.2rem;
+            border: none;
+            background: #eee;
+            color: #333;
+            border-radius: 20px;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+        .gallery-filters button.active,
+        .gallery-filters button:hover {
+            background: #007bff;
+            color: #fff;
+        }
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 1.5rem;
+        }
+        .gallery-item {
+            background: #fff;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.07);
+            display: flex;
+            flex-direction: column;
+        }
+        .gallery-item img {
+            width: 100%;
+            height: 180px;
+            object-fit: cover;
+        }
+        .gallery-caption {
+            padding: 0.8rem 1rem;
+            font-size: 1rem;
+            text-align: center;
+        }
+        @media (max-width: 600px) {
+            .gallery-item img {
+                height: 120px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1 style="text-align:center; margin-top:1.5rem;">Techfest Photo Gallery</h1>
+    </header>
+    <main class="gallery-container">
+        <div class="gallery-filters">
+            <button class="active" data-category="all">All</button>
+            <button data-category="workshops">Workshops</button>
+            <button data-category="competitions">Competitions</button>
+            <button data-category="talks">Talks</button>
+            <button data-category="fun">Fun Events</button>
+        </div>
+        <div class="gallery-grid" id="galleryGrid">
+            <!-- Gallery items will be injected here by JS -->
+        </div>
+    </main>
+    <script src="assets/main.js"></script>
+    <script>
+        // Placeholder gallery data
+        const galleryImages = [
+            { src: 'https://picsum.photos/id/1015/400/300', caption: 'Workshop: Robotics', category: 'workshops' },
+            { src: 'https://picsum.photos/id/1025/400/300', caption: 'Competition: Coding', category: 'competitions' },
+            { src: 'https://picsum.photos/id/1035/400/300', caption: 'Talk: AI in 2026', category: 'talks' },
+            { src: 'https://picsum.photos/id/1045/400/300', caption: 'Fun Event: Treasure Hunt', category: 'fun' },
+            { src: 'https://picsum.photos/id/1055/400/300', caption: 'Workshop: IoT', category: 'workshops' },
+            { src: 'https://picsum.photos/id/1065/400/300', caption: 'Competition: Hackathon', category: 'competitions' },
+            { src: 'https://picsum.photos/id/1075/400/300', caption: 'Talk: Quantum Computing', category: 'talks' },
+            { src: 'https://picsum.photos/id/1085/400/300', caption: 'Fun Event: LAN Gaming', category: 'fun' },
+        ];
+
+        function renderGallery(category = 'all') {
+            const grid = document.getElementById('galleryGrid');
+            grid.innerHTML = '';
+            const filtered = category === 'all' ? galleryImages : galleryImages.filter(img => img.category === category);
+            filtered.forEach(img => {
+                const item = document.createElement('div');
+                item.className = 'gallery-item';
+                item.innerHTML = `
+                    <img src="${img.src}" alt="${img.caption}">
+                    <div class="gallery-caption">${img.caption}</div>
+                `;
+                grid.appendChild(item);
+            });
+        }
+
+        // Filter buttons
+        document.querySelectorAll('.gallery-filters button').forEach(btn => {
+            btn.addEventListener('click', function() {
+                document.querySelectorAll('.gallery-filters button').forEach(b => b.classList.remove('active'));
+                this.classList.add('active');
+                renderGallery(this.dataset.category);
+            });
+        });
+
+        // Initial render
+        renderGallery();
+    </script>
+</body>
+</html>

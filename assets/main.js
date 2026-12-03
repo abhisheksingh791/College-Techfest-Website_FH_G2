@@ -4,6 +4,24 @@ document.addEventListener('DOMContentLoaded',()=>{
  if(menu&&links)menu.addEventListener('click',()=>{links.classList.toggle('open');menu.setAttribute('aria-expanded',links.classList.contains('open'));menu.textContent=links.classList.contains('open')?'✕':'☰';menu.setAttribute('aria-label',links.classList.contains('open')?'Close menu':'Open menu')});
  document.querySelectorAll('.links a').forEach(a=>a.addEventListener('click',()=>links?.classList.remove('open')));
  document.querySelectorAll('[data-copy]').forEach(btn=>btn.addEventListener('click',async()=>{const code=btn.parentElement.querySelector('code')?.textContent||'';try{await navigator.clipboard.writeText(code);btn.textContent='Copied ✓'}catch{const r=document.createRange();r.selectNodeContents(btn.parentElement.querySelector('code'));const sel=getSelection();sel.removeAllRanges();sel.addRange(r);btn.textContent='Press Ctrl+C'}setTimeout(()=>btn.textContent='Copy',1600)}));
+ const eventSearch=document.querySelector('#event-search');
+ const eventCards=[...document.querySelectorAll('#event-grid .event-card')];
+ const eventEmpty=document.querySelector('#event-search-empty');
+ if(eventSearch&&eventCards.length){
+  const filterEvents=()=>{
+   const query=eventSearch.value.trim().toLocaleLowerCase();
+   let visibleCount=0;
+   eventCards.forEach(card=>{
+    const name=card.querySelector('h3')?.textContent||'';
+    const description=card.querySelector('p')?.textContent||'';
+    const matches=`${name} ${description}`.toLocaleLowerCase().includes(query);
+    card.hidden=!matches;
+    if(matches)visibleCount++;
+   });
+   if(eventEmpty)eventEmpty.hidden=visibleCount!==0;
+  };
+  eventSearch.addEventListener('input',filterEvents);
+ }
  const reg=document.querySelector('#registration-form');if(reg)reg.addEventListener('submit',e=>{e.preventDefault();const msg=document.querySelector('#form-message');msg.textContent='Thanks! This is a front-end demo. Your details have not been saved because the project has no database yet.';msg.className='form-note ok';reg.reset()});
  const contact=document.querySelector('#contact-form');if(contact)contact.addEventListener('submit',e=>{e.preventDefault();document.querySelector('#contact-message').textContent='Message preview submitted locally. No data was stored.';contact.reset()});
  const taskGrid=document.querySelector('#task-grid');if(taskGrid){

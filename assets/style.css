@@ -105,3 +105,9 @@ code{font-family:ui-monospace,SFMono-Regular,Consolas,monospace}
  .floating-note{left:14px;right:14px;bottom:14px}
 }
 .event-card .pill{align-self:flex-start}
+
+/* Event search */
+.event-search-wrap{max-width:520px;margin:0 0 20px}
+.event-search-wrap label{display:block;margin-bottom:7px;color:var(--muted);font-size:13px;font-weight:750}
+.event-search-wrap .search{display:block}
+#event-search-empty{margin:0 0 18px}

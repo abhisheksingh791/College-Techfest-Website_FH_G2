@@ -105,3 +105,34 @@ code{font-family:ui-monospace,SFMono-Regular,Consolas,monospace}
  .floating-note{left:14px;right:14px;bottom:14px}
 }
 .event-card .pill{align-self:flex-start}
+
+/* ===== Loading, transitions & empty states ===== */
+[hidden]{display:none!important}
+.page-progress{position:fixed;top:0;left:0;height:2.5px;width:0;background:linear-gradient(90deg,var(--lime),var(--cyan));z-index:50;pointer-events:none;opacity:0;transition:width .28s ease,opacity .25s ease}
+.page-progress.active{opacity:1;width:72%}
+.page-progress.done{opacity:0;width:100%}
+.reveal-ready .section{opacity:0;transform:translateY(12px);transition:opacity .35s ease,transform .35s ease}
+.reveal-ready .section.is-visible{opacity:1;transform:none}
+.events-toolbar{display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin:0 0 24px}
+.events-toolbar .search{flex:1 1 260px;max-width:380px}
+.filter-group{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.events-count{margin-left:auto}
+#events-grid{transition:opacity .18s ease}
+#events-grid.is-updating{opacity:.65}
+.empty-state{grid-column:1/-1;text-align:center;padding:44px 24px;border:1px dashed var(--line);border-radius:var(--radius);background:linear-gradient(145deg,rgba(20,34,56,.6),rgba(13,23,39,.6));display:flex;flex-direction:column;align-items:center;gap:10px}
+.empty-icon{width:52px;height:52px;border-radius:16px;background:rgba(201,243,106,.1);border:1px solid rgba(201,243,106,.28);color:var(--lime);display:grid;place-items:center;font-size:22px;margin-bottom:4px}
+.empty-state h3{margin:0;font-size:20px;letter-spacing:-.03em}
+.empty-state p{margin:0;max-width:440px;color:var(--muted);font-size:14px}
+.empty-state .btn{margin-top:8px}
+@media(max-width:600px){
+ .events-toolbar{gap:10px}
+ .events-toolbar .search{flex:1 1 100%;max-width:none}
+ .filter-group{flex:1 1 100%;overflow-x:auto;flex-wrap:nowrap;scrollbar-width:none;padding-bottom:2px}
+ .filter-group .filter{flex:0 0 auto}
+ .events-count{margin-left:0}
+ .empty-state{padding:32px 18px}
+}
+@media(prefers-reduced-motion:reduce){
+ .reveal-ready .section{opacity:1;transform:none}
+ .page-progress,#events-grid{transition:none!important}
+}

@@ -105,3 +105,111 @@ code{font-family:ui-monospace,SFMono-Regular,Consolas,monospace}
  .floating-note{left:14px;right:14px;bottom:14px}
 }
 .event-card .pill{align-self:flex-start}
+
+
+/* ===== Dark / Light Theme Toggle ===== */
+
+:root {
+    color-scheme: dark;
+}
+
+[data-theme="light"] {
+    color-scheme: light;
+
+    --bg: #f5f7fb;
+    --panel: #ffffff;
+    --panel2: #e9eef6;
+    --ink: #172033;
+    --muted: #58677d;
+    --lime: #527d12;
+    --cyan: #087f91;
+    --line: rgba(23, 32, 51, 0.14);
+    --pink: #d13d55;
+    --shadow: 0 24px 70px rgba(30, 45, 70, 0.12);
+}
+
+[data-theme="light"] body {
+    background: var(--bg);
+    color: var(--ink);
+}
+
+[data-theme="light"] .topbar {
+    background: rgba(245, 247, 251, 0.92);
+}
+
+[data-theme="light"] .hero-art {
+    background: linear-gradient(145deg, #e3edf5, #f5f7fb);
+}
+
+[data-theme="light"] .orbit-dot {
+    background: #dce7f0;
+    color: #172033;
+    border-color: var(--line);
+}
+
+[data-theme="light"] .card {
+    background: linear-gradient(145deg, #ffffff, #edf2f8);
+}
+
+[data-theme="light"] .floating-note {
+    background: #ffffff;
+    color: #172033;
+}
+
+[data-theme="light"] .field input,
+[data-theme="light"] .field select,
+[data-theme="light"] .field textarea,
+[data-theme="light"] .search {
+    background: #ffffff;
+    color: #172033;
+}
+
+[data-theme="light"] .notice {
+    background: #edf5df;
+    color: #35550b;
+}
+
+[data-theme="light"] .gallery-tile {
+    color: #ffffff;
+}
+
+[data-theme="light"] .toolbar {
+    background: rgba(245, 247, 251, 0.94);
+}
+
+[data-theme="light"] .progress {
+    background: #dce3ed;
+}
+
+.theme-toggle {
+    width: 44px;
+    height: 44px;
+    border: 1px solid var(--line);
+    border-radius: 50%;
+    background: var(--panel);
+    color: var(--ink);
+    cursor: pointer;
+    font-size: 20px;
+    display: grid;
+    place-items: center;
+    transition: 0.2s;
+}
+
+.theme-toggle:hover {
+    transform: rotate(15deg);
+    border-color: var(--lime);
+}
+
+[data-theme="light"] .links {
+    color: var(--muted);
+}
+
+[data-theme="light"] .menu-btn {
+    color: var(--ink);
+}
+
+@media (max-width: 850px) {
+    [data-theme="light"] .links {
+        background: #f5f7fb;
+    }
+}
